@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aranya Timber Projects | Luxury Interior Design &amp; Bespoke Furniture</title>
+<meta name="description" content="Aranya Timber Projects — premium interior design for flats and offices, bespoke custom furniture, and luxury woodwork. Bengaluru. Call +91 82095 43062.">
+<style>
+  /* ============ Luxury Design System ============ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --wood-deep: #3e2723;      /* deep espresso walnut */
+    --wood-walnut: #5d4037;    /* premium walnut */
+    --wood-oak: #8d6e63;       /* golden oak */
+    --wood-light: #d7ccc8;     /* soft timber */
+    --cream: #fdfaf5;          /* warm ivory base */
+    --paper: #f5efe6;          /* off-white panels */
+    --ink: #26201c;            /* near-black text */
+    --muted: #6e6258;          /* soft brown grey */
+    --gold: #d4af37;           /* champagne gold bright accent */
+    --gold-dark: #b8962e;
+    --copper: #e8743b;         /* burnt copper creative accent */
+    --emerald: #1b5e20;        /* deep forest bright accent */
+    --shadow: rgba(62, 39, 35, 0.12);
+    --shadow-strong: rgba(62, 39, 35, 0.25);
+    --radius: 16px;
+    --transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+  h1, h2, h3, h4, .serif {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    line-height: 1.15;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Decorative wood grain (SVG) ---------- */
+  .wood-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(135deg, var(--wood-deep) 0%, var(--wood-walnut) 45%, var(--wood-oak) 100%);
+    background-size: 200% 200%;
+    animation: woodShift 12s ease infinite;
+    opacity: 0.55;
+  }
+
+  @keyframes woodShift {
+    0%, 100% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+  }
+
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='grain' width='100' height='100' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='50' cy='50' r='1' fill='%235d4037' opacity='0.12'/%3E%3C/path%3E%3C/pattern%3E%3Crect width='100' height='100' fill='url(%23grain)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ---------- Navigation ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(253, 250, 245, 0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(62, 39, 35, 0.06);
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+  }
+
+  .logo {
+    font-family: ui-serif, Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--wood-deep);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .logo .mark {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--gold), var(--copper));
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L15 8H9L12 2ZM12 22L15 16H9L12 22ZM2 12L8 12V8H2V12ZM22 12L16 12V8H22V12ZM12 2L15 8H9L12 2Z' fill='white'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L15 8H9L12 2ZM12 22L15 16H9L12 22ZM2 12L8 12V8H2V12ZM22 12L16 12V8H22V12ZM12 2L15 8H9L12 2Z' fill='white'/%3E%3C/svg%3E");
+  }
+
+  .nav-links { display: flex; gap: 3rem; align-items: center; }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: color 0.4s ease, transform 0.3s ease;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px; left: 0;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--copper));
+    transition: width 0.4s ease;
+  }
+
+  .nav-links a:hover { color: var(--wood-deep); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .btn-tel {
+    background: var(--wood-deep);
+    color: #fff;
+    padding: 0.75rem 1.6rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: background 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(62, 39, 35, 0.3);
+  }
+
+  .btn-tel:hover {
+    background: var(--gold);
+    color: var(--wood-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+  }
+
+  .mobile-toggle { display: none; font-size: 1.5rem; color: var(--wood-deep); background: none; border: none; cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 120px 20px 100px;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 60% at 50% 40%, rgba(212, 175, 55, 0.18), transparent 60%),
+                radial-gradient(40% 40% at 80% 20%, rgba(232, 116, 59, 0.12), transparent 40%);
+    z-index: 1;
+  }
+
+  .hero-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(232, 116, 59, 0.1));
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    z-index: 1;
+    animation: float 10s ease-in-out infinite;
+  }
+
+  .s1 { width: 560px; height: 560px; top: -10%; left: -10%; animation-delay: 0s; }
+  .s2 { width: 420px; height: 420px; bottom: -5%; right: -5%; animation-delay: -3s; }
+  .s3 { width: 300px; height: 300px; top: 35%; left: 40%; animation-delay: -6s; }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(20px, -30px) scale(1.05); }
+    66% { transform: translate(-10px, 20px) scale(0.95); }
+  }
+
+  .hero-content { position: relative; z-index: 5; max-width: 880px; }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    padding: 0.55rem 1.3rem;
+    border-radius: 50px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--wood-deep);
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  }
+
+  .hero-kicker span { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; }
+
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -2px;
+    line-height: 1.02;
+  }
+
+  .hero h1 .wood { color: var(--wood-deep); }
+  .hero h1 .bright { background: linear-gradient(135deg, var(--gold), var(--copper)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+  .hero p {
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 2.75rem;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-lux {
+    padding: 1.1rem 2.6rem;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.45);
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(212, 175, 55, 0.55);
+  }
+
+  .btn-wood {
+    background: var(--wood-deep);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(62, 39, 35, 0.4);
+  }
+
+  .btn-wood:hover {
+    background: var(--copper);
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(232, 116, 59, 0.45);
+  }
+
+  /* ---------- Section framework ---------- */
+  .section {
+    position: relative;
+    padding: 7rem 0;
+    z-index: 5;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 4.5rem;
+  }
+
+  .section-head .eyebrow {
+    display: inline-block;
+    padding: 0.45rem 1.2rem;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 1rem;
+  }
+
+  .section-head h2 {
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    color: var(--ink);
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+  }
+
+  .section-head h2 .accent { color: var(--gold); }
+
+  .section-head p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+
+  .divider {
+    width: 70px; height: 5px;
+    background: linear-gradient(90deg, var(--gold), var(--copper));
+    margin: 1.2rem auto 0;
+    border-radius: 3px;
+  }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.9s ease; }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .reveal-delay { transition-delay: 0.2s; }
+  .reveal-delay2 { transition-delay: 0.4s; }
+
+  /* ---------- About ---------- */
+  .about {
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  .about::before {
+    content: "";
+    position: absolute;
+    top: -10%; right: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(27, 94, 32, 0.06), transparent 70%);
+    z-index: 0;
+    border-radius: 50%;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+  }
+
+  .about-text h3 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 1.25rem;
+    letter-spacing: -1px;
+  }
+
+  .about-text p { color: var(--muted); margin-bottom: 1.4rem; font-size: 1.05rem; }
+
+  .about-numbers {
+    display: flex;
+    gap: 3rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(62, 39, 35, 0.1);
+  }
+
+  .num-item .big {
+    font-family: ui-serif, Georgia, serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--wood-deep);
+    display: block;
+  }
+
+  .num-item .big .accent { color: var(--gold); }
+
+  .num-item .small {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .about-img-wrap {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.18);
+    border: 6px solid #fff;
+    background: var(--wood-deep);
+  }
+
+  .about-img-wrap::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    background: linear-gradient(135deg, var(--gold), var(--copper));
+    z-index: -1;
+    border-radius: calc(var(--radius) + 8px);
+    filter: blur(16px);
+    opacity: 0.6;
+  }
+
+  .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: none; }
+
+  .about-img-placeholder {
+    width: 100%; height: 560px;
+    background: linear-gradient(135deg, var(--wood-walnut), var(--wood-oak));
+    mask-image: url("data:image/svg+xml,%3Csvg width='900' height='700' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='plank' x='0' y='0' width='100' height='700' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 40 Q 4 38 8 40 T 16 40 T 24 40 T 32 40 T 40 40 T 50 40 T 60 40 T 70 40 T 80 40 T 90 40 T 100 40 L 100 660 Q 90 664 80 660 T 60 660 T 40 660 T 20 660 T 10 660 T 0 660 Z' fill='%233e2723'/%3E%3Crect width='100' height='700' fill='url(%23plank)'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='900' height='700' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='plank2' x='0' y='0' width='100' height='700' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 40 Q 4 38 8 40 T 16 40 T 24 40 T 32 40 T 40 40 T 50 40 T 60 40 T 70 40 T 80 40 T 90 40 T 100 40 L 100 660 Q 90 664 80 660 T 60 660 T 40 660 T 20 660 T 10 660 T 0 660 Z' fill='%233e2723'/%3E%3Crect width='100' height='700' fill='url(%23plank2)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Services ---------- */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .service-card {
+    position: relative;
+    background: #fff;
+    padding: 3rem 2rem;
+    border-radius: var(--radius);
+    border: 1px solid rgba(62, 39, 35, 0.08);
+    transition: transform 0.6s ease, box-shadow 0.6s ease, border-color 0.6s ease;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, var(--gold), var(--copper), var(--emerald));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+    border-color: rgba(212, 175, 55, 0.3);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-number {
+    position: absolute;
+    top: 1.5rem; right: 2rem;
+    font-family: ui-serif, Georgia, serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(62, 39, 35, 0.05);
+    z-index: 1;
+  }
+
+  .service-icon {
+    font-size: 2.6rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  }
+
+  .service-card h4 {
+    font-size: 1.4rem;
+    margin-bottom: 0.9rem;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .service-card p {
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery {
+    background: #fff;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 420px;
+    cursor: pointer;
+    background: var(--wood-light);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.6s ease;
+  }
+
+  .gallery-item:hover { transform: translateY(-8px) scale(1.02); z-index: 10; }
+
+  .gallery-img {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--wood-walnut), var(--wood-oak));
+    mask-image: url("data:image/svg+xml,%3Csvg width='500' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='pg' x='0' y='0' width='40' height='600' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 36 Q 4 34 8 36 T 16 36 T 24 36 T 32 36 T 40 36 L 40 564 Q 36 568 28 564 T 12 564 T 4 564 T 0 564 Z' fill='%233e2723'/%3E%3Crect width='40' height='600' fill='url(%23pg)'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='500' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='pg2' x='0' y='0' width='40' height='600' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 36 Q 4 34 8 36 T 16 36 T 24 36 T 32 36 T 40 36 L 40 564 Q 36 568 28 564 T 12 564 T 4 564 T 0 564 Z' fill='%233e2723'/%3E%3Crect width='40' height='600' fill='url(%23pg2)'/%3E%3C/svg%3E");
+    transition: transform 0.8s ease;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: rgba(62, 39, 35, 0.35); font-size: 1.1rem; letter-spacing: 1px;
+  }
+
+  .gallery-item:hover .gallery-img { transform: scale(1.1); }
+
+  .gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.5), transparent 50%, rgba(0,0,0,0.15));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .gallery-item:hover::after { opacity: 1; }
+
+  .gallery-tag {
+    position: absolute;
+    bottom: 1.6rem; left: 1.6rem;
+    z-index: 4;
+    font-weight: 800;
+    color: #fff;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+  }
+
+  .gallery-tag.accent-tag { color: var(--gold); }
+
+  /* ---------- Process ---------- */
+  .process {
+    background: var(--paper);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .process-grid::before {
+    content: "";
+    position: absolute;
+    top: 90px; left: 5%; right: 5%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    z-index: 0;
+  }
+
+  .process-step {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .step-ring {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--wood-light);
+    background: #fff;
+    margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    transition: all 0.5s ease;
+  }
+
+  .process-step:hover .step-ring {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: #fff;
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.45);
+  }
+
+  .process-step h4 {
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.5px;
+  }
+
+  .process-step p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    background: var(--wood-deep);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: "";
+    position: absolute;
+    top: -10%; left: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent 60%);
+    border-radius: 50%;
+    z-index: 0;
+  }
+
+  .contact .container { position: relative; z-index: 5; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-text h3 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #fff;
+    margin-bottom: 1.25rem;
+    letter-spacing: -1px;
+  }
+
+  .contact-text p { color: rgba(255,255,255,0.7); margin-bottom: 2.5rem; font-size: 1.05rem; max-width: 480px; }
+
+  .contact-info-list { margin-bottom: 2.5rem; }
+
+  .contact-item {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 4px;
+    transition: all 0.4s ease;
+  }
+
+  .contact-item:hover .contact-icon {
+    background: var(--gold);
+    color: var(--wood-deep);
+    transform: rotate(10deg) scale(1.1);
+  }
+
+  .contact-item h4 {
+    color: #fff;
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .contact-item p, .contact-item a {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+  }
+
+  .contact-item a:hover { color: var(--gold); }
+
+  .contact-form {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 3rem 2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.35);
+  }
+
+  .form-group { margin-bottom: 1.5rem; }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.4); }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+  }
+
+  .form-group textarea { min-height: 160px; resize: vertical; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: #241c18;
+    color: rgba(255,255,255,0.6);
+    padding: 5rem 0 2rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .footer-brand h3 {
+    font-family: ui-serif, Georgia, serif;
+    color: #fff;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+  }
+
+  .footer-brand h3 .accent { color: var(--gold); }
+
+  .footer-brand p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    max-width: 320px;
+  }
+
+  .footer-col h4 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+  }
+
+  .footer-col ul li { margin-bottom: 1rem; }
+
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.95rem;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+    display: inline-block;
+  }
+
+  .footer-col ul li a:hover { color: var(--gold); padding-left: 6px; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    padding-top: 2rem;
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .process-grid::before { display: none; }
+    .hero { min-height: 85vh; padding-top: 100px; }
+    .section { padding: 5rem 0; }
+    .about-img-placeholder { height: 400px; }
+  }
+
+  @media (max-width: 600px) {
+    .process-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .btn-tel { padding: 0.65rem 1.2rem; font-size: 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wood-bg"></div>
+<div class="grain-overlay"></div>
+
+<header>
+  <nav class="container">
+    <div class="logo">Aranya <span style="color:var(--gold)">Timber</span> <span style="color:var(--wood-walnut)">Projects</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+918209543062" class="btn-tel">+91 82095 43062</a>
+    </div>
+    <button class="mobile-toggle">&#9776;</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-shape s1"></div>
+  <div class="hero-shape s2"></div>
+  <div class="hero-shape s3"></div>
+  <div class="hero-content reveal">
+    <div class="hero-kicker"><span></span>Premium Interior Design &amp; Bespoke Furniture</div>
+    <h1>Where <span class="wood">Timber</span> Meets <span class="bright">Timeless Design</span></h1>
+    <p>Luxury interiors for flats and offices, handcrafted custom furniture, and refined woodwork — designed in Bengaluru, delivered with craftsmanship.</p>
+    <div class="hero-actions">
+      <a href="#gallery" class="btn-lux btn-gold">Explore Our Work</a>
+      <a href="#contact" class="btn-lux btn-wood">Start Your Project</a>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Atelier</div>
+      <h2>Crafted <span class="accent">Around You</span></h2>
+      <div class="divider"></div>
+      <p>Aranya Timber Projects brings together the warmth of premium timber and the precision of modern design. From city flats to executive offices, we build spaces that feel personal, lasting, and unmistakably luxurious.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal reveal-delay">
+        <h3>Interior Design &amp; Custom Furniture</h3>
+        <p>We design around how you live and work — selecting the finest woods, planning every inch of space, and executing with carpentry that stands apart. Whether it is a bespoke wardrobe, a complete office fit-out, or a modular kitchen, every detail is considered.</p>
+        <p>From first concept to final installation, you work directly with makers who treat your home as their own.</p>
+        <div class="about-numbers">
+          <div class="num-item reveal reveal-delay2">
+            <span class="big">100<span class="accent">+</span></span>
+            <span class="small">Projects delivered</span>
+          </div>
+          <div class="num-item reveal reveal-delay2">
+            <span class="big"><span class="accent">Custom</span>-Built</span>
+            <span class="small">Furniture &amp; interiors</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-wrap reveal reveal-delay">
+        <img src="#" alt="Premium interior workspace">
+        <div class="about-img-placeholder"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Offerings</div>
+      <h2>Services Designed to <span class="accent">Elevate</span></h2>
+      <div class="divider"></div>
+      <p>Complete interior and furniture solutions for homes and workplaces, executed with luxury finishes.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-number">01</div>
+        <div class="service-icon">&#127969;</div>
+        <h4>Interior Design — Flats &amp; Offices</h4>
+        <p>Full-service interior design for residential flats and commercial offices, from spatial planning to final styling and execution.</p>
+      </div>
+      <div class="service-card reveal reveal-delay">
+        <div class="service-number">02</div>
+        <div class="service-icon">&#9881;</div>
+        <h4>Bespoke Custom Furniture</h4>
+        <p>Handmade wardrobes, beds, dining sets, and storage crafted to your space, taste, and the grain of premium timber.</p>
+      </div>
+      <div class="service-card reveal reveal-delay2">
+        <div class="service-number">03</div>
+        <div class="service-icon">&#127970;</div>
+        <h4>Modular Kitchens</h4>
+        <p>Functional, beautiful kitchen designs with intelligent storage and refined wood finishes that endure daily life.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-number">04</div>
+        <div class="service-icon">&#128203;</div>
+        <h4>Space Planning</h4>
+        <p>Thoughtful utilisation of every square foot — compact flats and expansive offices alike, designed to breathe.</p>
+      </div>
+      <div class="service-card reveal reveal-delay">
+        <div class="service-number">05</div>
+        <div class="service-icon">&#127968;</div>
+        <h4>Wood Flooring &amp; Paneling</h4>
+        <p>Wooden flooring, wall paneling, and cladding that add depth, texture, and warmth to any interior.</p>
+      </div>
+      <div class="service-card reveal reveal-delay2">
+        <div class="service-number">06</div>
+        <div class="service-icon">&#128225;</div>
+        <h4>Design Consultation</h4>
+        <p>Personalised guidance on materials, palettes, layouts, and wood options suited to your vision and budget.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Portfolio</div>
+      <h2>Work Built to <span class="accent">Last</span></h2>
+      <div class="divider"></div>
+      <p>A curated selection of interiors and custom furniture by Aranya Timber Projects.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <div class="gallery-img">Living Room</div>
+        <div class="gallery-tag">Living Room</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay">
+        <div class="gallery-img">Bedroom</div>
+        <div class="gallery-tag accent-tag">Bedroom</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay2">
+        <div class="gallery-img">Home Office</div>
+        <div class="gallery-tag">Home Office</div>
+      </div>
+      <div class="gallery-item reveal">
+        <div class="gallery-img">Dining Area</div>
+        <div class="gallery-tag accent-tag">Dining Area</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay">
+        <div class="gallery-img">Modular Kitchen</div>
+        <div class="gallery-tag">Modular Kitchen</div>
+      </div>
+      <div class="gallery-item reveal reveal-delay2">
+        <div class="gallery-img">Wardrobe</div>
+        <div class="gallery-tag accent-tag">Custom Wardrobe</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section process" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">How We Work</div>
+      <h2>A <span class="accent">Seamless</span> Journey</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="step-ring">&#9998;</div>
+        <h4>Consultation</h4>
+        <p>We listen to your vision, study your space, and define the design direction together.</p>
+      </div>
+      <div class="process-step reveal reveal-delay">
+        <div class="step-ring">&#128200;</div>
+        <h4>Design</h4>
+        <p>Bespoke layouts, material selections, and 3D visualisations crafted around your lifestyle.</p>
+      </div>
+      <div class="process-step reveal reveal-delay2">
+        <div class="step-ring">&#9881;</div>
+        <h4>Craft</h4>
+        <p>Premium timber is shaped by skilled hands into furniture and interiors built to last.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-ring">&#127968;</div>
+        <h4>Install</h4>
+        <p>Precision installation and finishing, leaving you with a space that feels like home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-text reveal">
+        <h3>Begin Your <span class="accent">Project</span></h3>
+        <p>Ready to transform your flat, office, or furniture idea into reality? Reach out and we will respond within 24 hours.</p>
+        <div class="contact-info-list">
+          <div class="contact-item reveal reveal-delay">
+            <div class="contact-icon">&#9990;</div>
+            <div>
+              <h4>Call</h4>
+              <p><a href="tel:+918209543062">+91 82095 43062</a></p>
+            </div>
+          </div>
+          <div class="contact-item reveal reveal-delay">
+            <div class="contact-icon">&#9993;</div>
+            <div>
+              <h4>Email</h4>
+              <p>info@aranyatimberprojects.in</p>
+            </div>
+          </div>
+          <div class="contact-item reveal reveal-delay">
+            <div class="contact-icon">&#127968;</div>
+            <div>
+              <h4>Visit</h4>
+              <p>Bengaluru, Karnataka, India</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal reveal-delay2">
+        <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent. We will contact you shortly.');">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label>Project Type</label>
+            <input type="text" placeholder="Flat interior / Office / Custom furniture">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn-lux btn-gold" style="width:100%; margin-top:0.5rem;">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand reveal">
+        <h3>Aranya <span class="accent">Timber</span> Projects</h3>
+        <p>Luxury interior design and bespoke furniture for flats and offices — crafted in premium timber, designed for enduring elegance.</p>
+      </div>
+      <div class="footer-col reveal reveal-delay">
+        <h4>Work</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#process">Process</a></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal reveal-delay2">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+918209543062">+91 82095 43062</a></li>
+          <li><a href="mailto:info@aranyatimberprojects.in">info@aranyatimberprojects.in</a></li>
+          <li>Bengaluru, Karnataka, India</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Aranya Timber Projects. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Scroll reveal */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* Subtle parallax on hero shapes */
+  document.addEventListener('mousemove', (e) => {
+    const x = (window.innerWidth - e.pageX * 2) / 100;
+    const y = (window.innerHeight - e.pageY * 2) / 100;
+    document.querySelectorAll('.hero-shape').forEach((shape, i) => {
+      const speed = (i + 1) * 0.4;
+      shape.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+    });
+  });
+</script>
+
+</body>
+</html>
